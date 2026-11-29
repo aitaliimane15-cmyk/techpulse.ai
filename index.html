@@ -95,7 +95,7 @@
             </p>
         </div>
 
-        <!-- LIVE DAILY ARTICLES SECTION (Auto-synced from GitHub /articles) -->
+        <!-- LIVE DAILY ARTICLES SECTION -->
         <section id="daily-articles" class="space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
                 <div>
@@ -103,33 +103,17 @@
                     <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-1">Latest US Tech & AI Briefings</h2>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button onclick="loadDailyArticles()" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition-colors">
+                    <button type="button" onclick="loadDailyArticles()" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition-colors cursor-pointer">
                         ↻ Refresh Feed
                     </button>
-                    <span id="articles-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-fuchsia-500/10 text-fuchsia-300 border border-fuchsia-500/30">
-                        Syncing feed...
+                    <span id="articles-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
+                        3 Briefings Ready
                     </span>
                 </div>
             </div>
 
             <!-- Dynamic Articles Grid -->
-            <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="glass-card rounded-3xl p-6 animate-pulse space-y-4">
-                    <div class="h-4 w-24 bg-slate-800 rounded-full"></div>
-                    <div class="h-6 w-3/4 bg-slate-800 rounded-lg"></div>
-                    <div class="h-16 w-full bg-slate-800/60 rounded-lg"></div>
-                </div>
-                <div class="glass-card rounded-3xl p-6 animate-pulse space-y-4">
-                    <div class="h-4 w-24 bg-slate-800 rounded-full"></div>
-                    <div class="h-6 w-3/4 bg-slate-800 rounded-lg"></div>
-                    <div class="h-16 w-full bg-slate-800/60 rounded-lg"></div>
-                </div>
-                <div class="glass-card rounded-3xl p-6 animate-pulse space-y-4">
-                    <div class="h-4 w-24 bg-slate-800 rounded-full"></div>
-                    <div class="h-6 w-3/4 bg-slate-800 rounded-lg"></div>
-                    <div class="h-16 w-full bg-slate-800/60 rounded-lg"></div>
-                </div>
-            </div>
+            <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </section>
 
         <!-- 3D Bento Grid Layout -->
@@ -140,7 +124,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
 
-                <!-- MAIN FEATURED CARD (Spans 2 cols, 2 rows) -->
+                <!-- MAIN FEATURED CARD -->
                 <div class="md:col-span-2 lg:col-span-2 md:row-span-2 glass-card rounded-3xl overflow-hidden relative group card-3d flex flex-col justify-between">
                     <div class="absolute inset-0 z-0">
                         <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80" 
@@ -165,7 +149,6 @@
                             Don't waste time typing 50 prompts a day. Build multi-step autonomous workflows using Claude API & Pipedream to handle content, emails, and code while you sleep.
                         </p>
 
-                        <!-- Interactive Copy Prompt Box -->
                         <div class="bg-slate-900/90 border border-slate-700/60 rounded-2xl p-4 space-y-2 backdrop-blur-md">
                             <div class="flex items-center justify-between text-xs text-slate-400">
                                 <span class="font-mono text-cyan-400">PROMPT BLUEPRINT v4.2</span>
@@ -174,8 +157,8 @@
                             <p class="font-mono text-xs text-slate-200 truncate bg-slate-950 p-2 rounded-lg border border-slate-800">
                                 "Act as an AI Agent manager. Break down this objective into 3 execution steps..."
                             </p>
-                            <button onclick="navigator.clipboard.writeText('Act as an AI Agent manager. Break down this objective into 3 execution steps...'); alert('Prompt Copied successfully!');" 
-                                    class="w-full py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-bold text-xs rounded-xl shadow-lg shadow-cyan-500/20 transition-all active:scale-95">
+                            <button type="button" onclick="navigator.clipboard.writeText('Act as an AI Agent manager. Break down this objective into 3 execution steps...'); alert('Prompt Copied successfully!');" 
+                                    class="w-full py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-bold text-xs rounded-xl shadow-lg shadow-cyan-500/20 transition-all active:scale-95 cursor-pointer">
                                 📋 Copy Master Prompt Blueprint
                             </button>
                         </div>
@@ -188,7 +171,7 @@
                     </div>
                 </div>
 
-                <!-- YOUTUBE SHORT CARD (Spans 1 col, 2 rows) -->
+                <!-- YOUTUBE SHORT CARD -->
                 <div class="md:col-span-1 lg:col-span-1 md:row-span-2 glass-card rounded-3xl overflow-hidden relative group card-3d flex flex-col">
                     <div class="relative h-64 md:h-72 w-full overflow-hidden">
                         <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=600&q=80" 
@@ -275,7 +258,7 @@
                     </div>
                 </div>
 
-                <!-- MICRO CARD 4 (High CPC Lead Magnet Section) -->
+                <!-- MICRO CARD 4 -->
                 <div class="glass-card rounded-3xl p-5 relative overflow-hidden group card-3d flex flex-col justify-between space-y-3 bg-gradient-to-br from-cyan-950/40 to-slate-900/80 border-cyan-500/30">
                     <div class="space-y-2">
                         <span class="text-[10px] font-bold text-cyan-400 uppercase tracking-widest">⚡ High-CPC Newsletter</span>
@@ -286,7 +269,7 @@
                     </div>
                     <div class="space-y-2">
                         <input type="email" placeholder="Enter your email..." class="w-full px-3 py-2 text-xs bg-black/60 border border-slate-700 rounded-xl text-white focus:outline-none focus:border-cyan-400">
-                        <button onclick="alert('Subscribed successfully! Welcome to TechPulse.AI elite circle.')" class="w-full py-2 bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs rounded-xl shadow-md transition-all">
+                        <button type="button" onclick="alert('Subscribed successfully! Welcome to TechPulse.AI elite circle.')" class="w-full py-2 bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-xs rounded-xl shadow-md transition-all cursor-pointer">
                             Join Free &rarr;
                         </button>
                     </div>
@@ -302,7 +285,7 @@
         <div class="bg-[#0b0f19] border border-cyan-500/30 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl shadow-cyan-500/10 overflow-hidden">
             <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#05070f]">
                 <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">⚡ TechPulse.AI Briefing</span>
-                <button onclick="closeModal()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">
+                <button type="button" onclick="closeModal()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">
                     ✕ Close
                 </button>
             </div>
@@ -325,113 +308,69 @@
             }
         }, 4000);
 
-        const REPO_OWNER = "aitaliimane15-cmyk";
-        const REPO_NAME = "techpulse.ai";
-        let loadedArticles = [];
+        const FALLBACK_ARTICLES = [
+            {
+                name: "vector-databases-in-production.md",
+                title: "Vector Databases in Production: Why Your AI Pipeline Needs One Now",
+                date: "Nov 29, 2026",
+                snippet: "Enterprise AI teams are moving beyond basic keyword search to low-latency vector retrieval for high-accuracy RAG systems and lower hallucination rates.",
+                markdown: `# Vector Databases in Production: Why Your AI Pipeline Needs One Now
 
-        function formatTitleFromFilename(filename) {
-            return filename
-                .replace(/-\d+\.md$/, "")
-                .replace(/\.md$/, "")
-                .split("-")
-                .map(w => w.charAt(0).toUpperCase() + w.slice(1))
-                .join(" ");
-        }
+Modern enterprise AI applications depend on **Retrieval-Augmented Generation (RAG)** to ground LLM responses in real-time, domain-specific data.
 
-        function extractDateFromFilename(filename) {
-            const match = filename.match(/-(\d{13})\.md$/);
-            if (!match) return "Latest 2026";
-            const d = new Date(Number(match[1]));
-            return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-        }
+## Why Traditional Search Falls Short
+Keyword and relational databases struggle to capture semantic intent across technical documentation, tickets, and codebases. Vector embeddings map concepts into high-dimensional space so similarity search retrieves context that matches meaning—not just exact words.
 
-        async function fetchWithTimeout(url, timeoutMs = 8000) {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), timeoutMs);
-            try {
-                const res = await fetch(url, { signal: controller.signal, cache: "no-store" });
-                return res;
-            } finally {
-                clearTimeout(timer);
+## Key Architecture Takeaways
+* **Hybrid Search:** Combine dense vector similarity with BM25 lexical filtering for precision.
+* **Metadata Filtering:** Scope queries by tenant, permissions, or timestamp before ranking.
+* **Index Tuning:** Balance recall, latency (p95), and memory footprint using HNSW or IVF parameters.
+
+## Enterprise ROI
+Teams deploying production vector retrieval reduce manual support triage time and cut costly context-window stuffing across daily workflows.`
+            },
+            {
+                name: "top-5-ai-tools-transforming-software-development-2026.md",
+                title: "Top 5 AI Tools Transforming Software Development in 2026",
+                date: "Nov 28, 2026",
+                snippet: "From autonomous coding agents to automated PR reviews and workflow orchestrators, engineering teams are shipping faster with strict guardrails.",
+                markdown: `# Top 5 AI Tools Transforming Software Development in 2026
+
+Software engineering teams in 2026 are shifting from single-prompt chat assistants to **task-scoped AI workflows** integrated directly into Git repositories and CI/CD pipelines.
+
+## What High-Performing Teams Prioritize
+* **Repository-Aware Context:** Tools that read tests, types, and architecture patterns before proposing changes.
+* **Deterministic Verification:** Automated test runs and lint checks before any change reaches production.
+* **Cost & Latency Controls:** Routing routine tasks to fast models and reserving heavier reasoning for complex architecture decisions.
+
+## Practical Takeaway
+Start with one high-friction workflow—such as test generation or issue triage—and measure cycle time before expanding across teams.`
+            },
+            {
+                name: "autonomous-ai-agents-enterprise-roi.md",
+                title: "Autonomous AI Agents: Measuring Real Enterprise ROI",
+                date: "Nov 27, 2026",
+                snippet: "How US engineering and product leaders evaluate agent reliability, human-in-the-loop approvals, and predictable API spend.",
+                markdown: `# Autonomous AI Agents: Measuring Real Enterprise ROI
+
+Moving from demos to reliable production agents requires clear boundaries, observability, and cost discipline.
+
+## Guardrails That Matter
+1. **Explicit Tool Permissions:** Restrict external writes and API mutations behind clear validation checks.
+2. **Timeouts & Retries:** Prevent hung executions with strict step timeouts and structured error handling.
+3. **Structured Outputs:** Enforce JSON schemas so downstream automation steps never break on unexpected formatting.`
             }
-        }
+        ];
 
-        async function loadDailyArticles() {
+        let loadedArticles = [...FALLBACK_ARTICLES];
+
+        function renderArticlesGrid() {
             const grid = document.getElementById("articles-grid");
             const badge = document.getElementById("articles-badge");
-            badge.textContent = "Syncing feed...";
+            badge.textContent = `${loadedArticles.length} Briefings Ready`;
 
-            try {
-                const res = await fetchWithTimeout(
-                    `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/articles`
-                );
-                if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-
-                const files = await res.json();
-                if (!Array.isArray(files)) throw new Error("Invalid file list");
-
-                const mdFiles = files
-                    .filter(f => f.name && f.name.endsWith(".md"))
-                    .sort((a, b) => {
-                        const ta = Number((a.name.match(/-(\d{13})\.md$/) || [0, 0])[1]);
-                        const tb = Number((b.name.match(/-(\d{13})\.md$/) || [0, 0])[1]);
-                        return tb - ta;
-                    });
-
-                badge.textContent = `${mdFiles.length} Articles Live`;
-
-                if (mdFiles.length === 0) {
-                    grid.innerHTML = `<p class="text-slate-400 text-sm col-span-full">No markdown files found in /articles yet.</p>`;
-                    return;
-                }
-
-                const topFiles = mdFiles.slice(0, 6);
-                loadedArticles = await Promise.all(
-                    topFiles.map(async (file) => {
-                        const rawUrl = file.download_url ||
-                            `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/main/articles/${encodeURIComponent(file.name)}`;
-                        let markdown = "";
-                        try {
-                            const rawRes = await fetchWithTimeout(rawUrl, 6000);
-                            if (rawRes.ok) markdown = await rawRes.text();
-                        } catch (_) {}
-
-                        const fallbackTitle = formatTitleFromFilename(file.name);
-                        const h1Match = markdown.match(/^#\s+(.+)$/m);
-                        const title = h1Match ? h1Match[1].trim() : fallbackTitle;
-                        const plainSnippet = markdown
-                            ? markdown.replace(/^#.*$/gm, "").replace(/[*#`>-]/g, "").trim().slice(0, 145) + "..."
-                            : `Automated US tech briefing generated for ${fallbackTitle}. Click to read full analysis.`;
-
-                        return {
-                            name: file.name,
-                            title,
-                            date: extractDateFromFilename(file.name),
-                            snippet: plainSnippet,
-                            markdown: markdown || `# ${title}\n\nFull article content is stored in \`articles/${file.name}\`.`
-                        };
-                    })
-                );
-
-                renderArticlesGrid(grid);
-            } catch (err) {
-                badge.textContent = "Cached View";
-                grid.innerHTML = `
-                    <div class="glass-card rounded-3xl p-6 col-span-full flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <p class="text-slate-300 text-sm">
-                            GitHub API took too long to respond (${err.message}). Click refresh to try again.
-                        </p>
-                        <button onclick="loadDailyArticles()" class="px-4 py-2 rounded-xl bg-cyan-500 text-black text-xs font-bold shrink-0">
-                            Retry Now
-                        </button>
-                    </div>
-                `;
-            }
-        }
-
-        function renderArticlesGrid(grid) {
             grid.innerHTML = loadedArticles.map((art, index) => `
-                <article onclick="openArticle(${index})" class="cursor-pointer glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4 card-3d group">
+                <article role="button" tabindex="0" onclick="openArticle(${index})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openArticle(${index});}" class="cursor-pointer glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4 card-3d group">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between text-[11px]">
                             <span class="px-2.5 py-0.5 rounded-full font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
@@ -454,12 +393,52 @@
             `).join("");
         }
 
+        async function loadDailyArticles() {
+            renderArticlesGrid();
+            try {
+                const res = await fetch("https://api.github.com/repos/aitaliimane15-cmyk/techpulse.ai/contents/articles", { cache: "no-store" });
+                if (!res.ok) return;
+                const files = await res.json();
+                if (!Array.isArray(files)) return;
+
+                const mdFiles = files
+                    .filter(f => f && f.name && f.name.endsWith(".md"))
+                    .slice(-6)
+                    .reverse();
+
+                if (!mdFiles.length) return;
+
+                const fetched = await Promise.all(
+                    mdFiles.map(async (file) => {
+                        const url = file.download_url || `https://raw.githubusercontent.com/aitaliimane15-cmyk/techpulse.ai/main/articles/${encodeURIComponent(file.name)}`;
+                        const r = await fetch(url, { cache: "no-store" });
+                        if (!r.ok) return null;
+                        const md = await r.text();
+                        const h1 = md.match(/^#\s+(.+)$/m);
+                        const cleanName = file.name.replace(/-\d+\.md$/, "").replace(/\.md$/, "").replace(/-/g, " ");
+                        const title = h1 ? h1[1].trim() : cleanName.replace(/\b\w/g, c => c.toUpperCase());
+                        const snippet = md.replace(/^#.*$/gm, "").replace(/[*#`>-]/g, "").trim().slice(0, 145) + "...";
+                        return { name: file.name, title, date: "Latest 2026", snippet, markdown: md };
+                    })
+                );
+
+                const valid = fetched.filter(Boolean);
+                if (valid.length > 0) {
+                    loadedArticles = valid;
+                    renderArticlesGrid();
+                }
+            } catch (_) {
+                // Keep FALLBACK_ARTICLES displayed cleanly
+            }
+        }
+
         function openArticle(index) {
             const art = loadedArticles[index];
             if (!art) return;
             const modal = document.getElementById("article-modal");
             const modalContent = document.getElementById("modal-content");
-            modalContent.innerHTML = marked.parse(art.markdown);
+            const html = typeof marked !== "undefined" ? marked.parse(art.markdown) : `<pre>${art.markdown}</pre>`;
+            modalContent.innerHTML = html;
             modal.classList.remove("hidden");
             modal.classList.add("flex");
             document.body.style.overflow = "hidden";
