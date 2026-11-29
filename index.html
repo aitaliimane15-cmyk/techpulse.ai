@@ -48,9 +48,9 @@
         .article-body h1 { font-size: 1.75rem; font-weight: 800; color: #fff; margin-bottom: 1rem; line-height: 1.3; }
         .article-body h2 { font-size: 1.35rem; font-weight: 700; color: #22d3ee; margin-top: 1.5rem; margin-bottom: 0.75rem; }
         .article-body h3 { font-size: 1.15rem; font-weight: 600; color: #e879f9; margin-top: 1.25rem; margin-bottom: 0.5rem; }
-        .article-body p { color: #cbd5e1; line-height: 1.75; margin-bottom: 1rem; font-size: 0.98rem; }
+        .article-body p { color: #cbd5e1; line-height: 1.8; margin-bottom: 1rem; font-size: 0.98rem; }
         .article-body ul, .article-body ol { color: #cbd5e1; margin-left: 1.5rem; margin-bottom: 1rem; list-style-type: disc; }
-        .article-body li { margin-bottom: 0.4rem; }
+        .article-body li { margin-bottom: 0.45rem; }
         .article-body strong { color: #fff; font-weight: 700; }
         .article-body code { background: #0f172a; color: #38bdf8; padding: 0.15rem 0.4rem; border-radius: 0.35rem; font-size: 0.88rem; }
         .article-body pre { background: #020617; border: 1px solid #1e293b; padding: 1rem; border-radius: 0.75rem; overflow-x: auto; margin-bottom: 1rem; }
@@ -72,6 +72,9 @@
                 <a href="#daily-articles" class="hidden md:inline-block text-xs font-bold text-slate-300 hover:text-cyan-400 transition-colors">
                     📰 Daily AI Briefings
                 </a>
+                <a href="#featured-playbooks" class="hidden md:inline-block text-xs font-bold text-slate-300 hover:text-fuchsia-400 transition-colors">
+                    🎬 Playbooks & Shorts
+                </a>
                 <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
                     🔥 <span id="reader-count" class="mx-1 font-mono">1,428</span> Devs reading today
                 </span>
@@ -91,7 +94,7 @@
                 Next-Gen <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500 glow-cyan">AI Workflows</span> & High-CPC Insights
             </h1>
             <p class="text-slate-400 text-sm md:text-base max-w-2xl">
-                High-density automation hacks, elite prompts, and daily AI architecture briefings tailored for builders.
+                Deep technical briefings, visual playbooks, and automated engineering insights—every card opens a full interactive view.
             </p>
         </div>
 
@@ -116,16 +119,17 @@
             <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </section>
 
-        <!-- 3D Bento Grid Layout -->
-        <section class="space-y-6">
-            <div class="border-b border-slate-800/80 pb-3">
-                <h2 class="text-xl md:text-2xl font-extrabold text-white">Featured Playbooks & Prompt Vault</h2>
+        <!-- 3D BENTO GRID SECTION (All Cards Interactive!) -->
+        <section id="featured-playbooks" class="space-y-6">
+            <div class="border-b border-slate-800/80 pb-3 flex items-center justify-between">
+                <h2 class="text-xl md:text-2xl font-extrabold text-white">Featured Playbooks, Visuals & Shorts</h2>
+                <span class="text-xs text-cyan-400 font-semibold">Click any card to open &rarr;</span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
 
                 <!-- MAIN FEATURED CARD -->
-                <div class="md:col-span-2 lg:col-span-2 md:row-span-2 glass-card rounded-3xl overflow-hidden relative group card-3d flex flex-col justify-between">
+                <div role="button" tabindex="0" onclick="openStoryById('agent-setup')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStoryById('agent-setup');}" class="cursor-pointer md:col-span-2 lg:col-span-2 md:row-span-2 glass-card rounded-3xl overflow-hidden relative group card-3d flex flex-col justify-between">
                     <div class="absolute inset-0 z-0">
                         <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80" 
                              alt="AI Agent Workflow" 
@@ -134,11 +138,14 @@
                     </div>
 
                     <div class="relative z-10 p-6 md:p-8 space-y-4">
-                        <div class="flex items-center space-x-2">
-                            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
-                                🔥 Trending Hack
-                            </span>
-                            <span class="text-slate-400 text-xs">90 sec read</span>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+                                    🔥 Trending Hack
+                                </span>
+                                <span class="text-slate-400 text-xs">Full Playbook</span>
+                            </div>
+                            <span class="text-xs font-bold text-cyan-300">Open Article &rarr;</span>
                         </div>
 
                         <h2 class="text-2xl md:text-4xl font-extrabold text-white leading-tight group-hover:text-cyan-300 transition-colors">
@@ -146,18 +153,19 @@
                         </h2>
 
                         <p class="text-slate-300 text-sm md:text-base line-clamp-3">
-                            Don't waste time typing 50 prompts a day. Build multi-step autonomous workflows using Claude API & Pipedream to handle content, emails, and code while you sleep.
+                            Build multi-step autonomous workflows using Claude API & Pipedream to generate, format, and publish technical articles to GitHub and Vercel automatically.
                         </p>
 
-                        <div class="bg-slate-900/90 border border-slate-700/60 rounded-2xl p-4 space-y-2 backdrop-blur-md">
+                        <!-- Interactive Copy Prompt Box -->
+                        <div onclick="event.stopPropagation()" class="bg-slate-900/90 border border-slate-700/60 rounded-2xl p-4 space-y-2 backdrop-blur-md">
                             <div class="flex items-center justify-between text-xs text-slate-400">
                                 <span class="font-mono text-cyan-400">PROMPT BLUEPRINT v4.2</span>
                                 <span class="text-emerald-400">Ready to Use</span>
                             </div>
                             <p class="font-mono text-xs text-slate-200 truncate bg-slate-950 p-2 rounded-lg border border-slate-800">
-                                "Act as an AI Agent manager. Break down this objective into 3 execution steps..."
+                                "Act as a senior technical editor. Output strict JSON with title, markdown content, and filename..."
                             </p>
-                            <button type="button" onclick="navigator.clipboard.writeText('Act as an AI Agent manager. Break down this objective into 3 execution steps...'); alert('Prompt Copied successfully!');" 
+                            <button type="button" onclick="navigator.clipboard.writeText('Act as a senior technical editor. Output strict JSON with title, markdown content, and filename...'); alert('Prompt Copied successfully!');" 
                                     class="w-full py-2 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-bold text-xs rounded-xl shadow-lg shadow-cyan-500/20 transition-all active:scale-95 cursor-pointer">
                                 📋 Copy Master Prompt Blueprint
                             </button>
@@ -165,14 +173,14 @@
                     </div>
 
                     <div class="relative z-10 p-6 pt-0 flex flex-wrap gap-2 text-xs">
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-300"># 90-Sec-Insights</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-300"># Agent-Workflows</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-300"># High-CPC-Tools</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-300"># Claude-API</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-300"># Pipedream</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-300"># GitHub-Vercel</span>
                     </div>
                 </div>
 
-                <!-- YOUTUBE SHORT CARD -->
-                <div class="md:col-span-1 lg:col-span-1 md:row-span-2 glass-card rounded-3xl overflow-hidden relative group card-3d flex flex-col">
+                <!-- INTERACTIVE SHORT / VIDEO WALKTHROUGH CARD -->
+                <div role="button" tabindex="0" onclick="openStoryById('agent-short')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStoryById('agent-short');}" class="cursor-pointer md:col-span-1 lg:col-span-1 md:row-span-2 glass-card rounded-3xl overflow-hidden relative group card-3d flex flex-col">
                     <div class="relative h-64 md:h-72 w-full overflow-hidden">
                         <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=600&q=80" 
                              alt="3D Tech Sphere" 
@@ -185,77 +193,86 @@
                             </div>
                         </div>
                         <span class="absolute top-4 left-4 px-2.5 py-1 rounded-full text-xs font-bold bg-fuchsia-500/30 text-fuchsia-300 border border-fuchsia-500/40 backdrop-blur-md">
-                            🎬 0:45 Short
+                            🎬 0:45 Visual Reel
                         </span>
                     </div>
 
                     <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
                         <div>
                             <h3 class="font-bold text-lg text-white group-hover:text-fuchsia-400 transition-colors">
-                                Watch How AI Agents Work in Real Time
+                                Watch How Automated AI Publishing Works
                             </h3>
                             <p class="text-xs text-slate-400 mt-2">
-                                Visual breakdown for creators who hate reading long guides.
+                                Interactive step-by-step visual walkthrough from scheduled trigger to live Vercel deploy.
                             </p>
                         </div>
-                        <a href="#daily-articles" class="inline-flex items-center text-xs font-bold text-cyan-400 hover:text-cyan-300">
-                            Explore Daily Briefings &rarr;
-                        </a>
+                        <span class="inline-flex items-center text-xs font-bold text-cyan-400 group-hover:text-cyan-300">
+                            Launch Visual Guide &rarr;
+                        </span>
                     </div>
                 </div>
 
                 <!-- MICRO CARD 1 -->
-                <div class="glass-card rounded-3xl p-5 relative overflow-hidden group card-3d space-y-3">
-                    <div class="h-32 rounded-2xl overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=500&q=80" 
-                             alt="AI Code" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div role="button" tabindex="0" onclick="openStoryById('top-tools')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStoryById('top-tools');}" class="cursor-pointer glass-card rounded-3xl p-5 relative overflow-hidden group card-3d space-y-3 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="h-32 rounded-2xl overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=500&q=80" 
+                                 alt="AI Code" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest">Tools • 2026</span>
+                            <h4 class="font-bold text-sm text-white group-hover:text-cyan-300 transition-colors">
+                                Top 3 Autonomous AI Stacks for Builders
+                            </h4>
+                            <p class="text-xs text-slate-400 line-clamp-2">
+                                Compare fast low-latency models, workflow runners, and static edge hosting for zero-maintenance apps.
+                            </p>
+                        </div>
                     </div>
-                    <div class="space-y-1">
-                        <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest">Tools • 2026</span>
-                        <h4 class="font-bold text-sm text-white group-hover:text-cyan-300 transition-colors">
-                            Top 3 Autonomous AI Tools You Should Use Right Now
-                        </h4>
-                        <p class="text-xs text-slate-400 line-clamp-2">
-                            Forget basic chatbots. These 3 tools perform full tasks, auto-edit video, and deploy code directly.
-                        </p>
-                    </div>
+                    <span class="text-[11px] font-bold text-cyan-400">Read Guide &rarr;</span>
                 </div>
 
                 <!-- MICRO CARD 2 -->
-                <div class="glass-card rounded-3xl p-5 relative overflow-hidden group card-3d space-y-3">
-                    <div class="h-32 rounded-2xl overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=500&q=80" 
-                             alt="Cyberpunk Cyber Security" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div role="button" tabindex="0" onclick="openStoryById('auto-articles')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStoryById('auto-articles');}" class="cursor-pointer glass-card rounded-3xl p-5 relative overflow-hidden group card-3d space-y-3 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="h-32 rounded-2xl overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=500&q=80" 
+                                 alt="Cyberpunk Cyber Security" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-[10px] font-bold text-fuchsia-400 uppercase tracking-widest">Automation</span>
+                            <h4 class="font-bold text-sm text-white group-hover:text-fuchsia-300 transition-colors">
+                                Fixing API Timeouts & Rate Limits in Pipelines
+                            </h4>
+                            <p class="text-xs text-slate-400 line-clamp-2">
+                                Practical tuning for token budgets, response speed, and resilient JSON parsing in automated jobs.
+                            </p>
+                        </div>
                     </div>
-                    <div class="space-y-1">
-                        <span class="text-[10px] font-bold text-fuchsia-400 uppercase tracking-widest">Automation</span>
-                        <h4 class="font-bold text-sm text-white group-hover:text-fuchsia-300 transition-colors">
-                            How to Auto-Generate Daily Tech Articles Using Claude API
-                        </h4>
-                        <p class="text-xs text-slate-400 line-clamp-2">
-                            Connect Claude to GitHub & Vercel to publish daily engineering insights automatically.
-                        </p>
-                    </div>
+                    <span class="text-[11px] font-bold text-fuchsia-400">Read Guide &rarr;</span>
                 </div>
 
                 <!-- MICRO CARD 3 -->
-                <div class="glass-card rounded-3xl p-5 relative overflow-hidden group card-3d space-y-3">
-                    <div class="h-32 rounded-2xl overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=500&q=80" 
-                             alt="Cyber Grid" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <div role="button" tabindex="0" onclick="openStoryById('prompt-rule')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openStoryById('prompt-rule');}" class="cursor-pointer glass-card rounded-3xl p-5 relative overflow-hidden group card-3d space-y-3 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="h-32 rounded-2xl overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=500&q=80" 
+                                 alt="Cyber Grid" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-[10px] font-bold text-cyan-400 uppercase tracking-widest">Prompt Hacks</span>
+                            <h4 class="font-bold text-sm text-white group-hover:text-cyan-300 transition-colors">
+                                Structured Outputs: Zero Broken JSON in Prod
+                            </h4>
+                            <p class="text-xs text-slate-400 line-clamp-2">
+                                How to strip markdown fences and enforce strict schema keys so downstream scripts never crash.
+                            </p>
+                        </div>
                     </div>
-                    <div class="space-y-1">
-                        <span class="text-[10px] font-bold text-cyan-400 uppercase tracking-widest">Prompt Hacks</span>
-                        <h4 class="font-bold text-sm text-white group-hover:text-cyan-300 transition-colors">
-                            The "Role-Task-Constraint" Rule for 10x Better Outputs
-                        </h4>
-                        <p class="text-xs text-slate-400 line-clamp-2">
-                            The simple 3-part framework that stops AI hallucination and gives crisp results every time.
-                        </p>
-                    </div>
+                    <span class="text-[11px] font-bold text-cyan-400">Read Guide &rarr;</span>
                 </div>
 
                 <!-- MICRO CARD 4 -->
@@ -280,11 +297,11 @@
 
     </main>
 
-    <!-- Article Reader Modal -->
+    <!-- Article & Visual Reader Modal -->
     <div id="article-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
         <div class="bg-[#0b0f19] border border-cyan-500/30 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl shadow-cyan-500/10 overflow-hidden">
             <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-[#05070f]">
-                <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">⚡ TechPulse.AI Briefing</span>
+                <span id="modal-tag" class="text-xs font-bold uppercase tracking-wider text-cyan-400">⚡ TechPulse.AI Briefing</span>
                 <button type="button" onclick="closeModal()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">
                     ✕ Close
                 </button>
@@ -308,11 +325,78 @@
             }
         }, 4000);
 
+        const STORIES_BY_ID = {
+            "agent-setup": {
+                tag: "🔥 Full Playbook",
+                image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80",
+                markdown: `# Stop Prompting. Start Delegating: The 10-Min AI Agent Setup
+
+Instead of manually writing posts one by one, a reliable publishing pipeline treats the LLM as a **structured content worker** inside an automated workflow.
+
+## 1. Scheduler Trigger
+Run the job once a day on a fixed schedule (for example, \`08:00 AM America/New_York\`) so fresh technical articles appear consistently without manual effort.
+
+## 2. Deterministic Generation
+Ask the model for **pure JSON** with explicit fields (\`title\`, \`content\`, \`filename\`) and strip any \`\`\`json fences before parsing.
+
+## 3. Git Push to Edge Hosting
+Commit the generated Markdown file into \`articles/\` on \`main\`. Connected edge hosting (such as Vercel) detects the commit and rebuilds the site automatically.`
+            },
+            "agent-short": {
+                tag: "🎬 0:45 Visual Walkthrough",
+                image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=900&q=80",
+                markdown: `# How Automated AI Publishing Works (Visual Breakdown)
+
+Follow the 4 stages of a daily automated technical publication pipeline:
+
+* **Step 1 — Schedule:** Daily trigger fires at the configured time zone.
+* **Step 2 — Generate:** Fast model returns structured Markdown + title + slug filename.
+* **Step 3 — Commit:** File is written into \`articles/\` in the GitHub repository.
+* **Step 4 — Deploy:** Edge host builds and serves the updated repository in seconds.`
+            },
+            "top-tools": {
+                tag: "🛠 Tools • 2026",
+                image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=900&q=80",
+                markdown: `# Top 3 Autonomous AI Stacks for Builders
+
+Building lean, high-velocity web tools in 2026 comes down to picking components that minimize ops overhead:
+
+1. **Fast Reasoning & Drafting Models:** Ideal for scheduled generation jobs where speed and low latency prevent step timeouts.
+2. **Event & Workflow Runners:** Great for cron triggers, retries, and API glue logic without managing servers.
+3. **Git-Connected Static/Edge Hosts:** Instant deployments on every \`main\` branch commit.`
+            },
+            "auto-articles": {
+                tag: "⚙️ Automation Reliability",
+                image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=80",
+                markdown: `# Fixing API Timeouts & Rate Limits in Pipelines
+
+Automated jobs fail most often due to **execution timeouts**, **invalid model IDs**, or **unhandled non-200 responses**.
+
+## Practical Fixes
+* **Right-Size Token Limits:** Keep \`max_tokens\` aligned with the target article length so generation finishes well before timeout limits.
+* **Log Full Error Payloads:** Always read \`await response.text()\` on \`!response.ok\` so exact status codes and messages are visible.
+* **Separate Storage from UI:** Store raw \`.md\` files cleanly in \`articles/\` and keep UI rendering resilient.`
+            },
+            "prompt-rule": {
+                tag: "🧩 Prompt Engineering",
+                image: "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=900&q=80",
+                markdown: `# Structured Outputs: Zero Broken JSON in Prod
+
+When an automated script parses model output with \`JSON.parse()\`, even a single extra word before \`{\` will throw a syntax error.
+
+## Checklist for Clean Parsing
+* Explicitly instruct: *Return ONLY valid JSON without markdown code fences.*
+* Sanitize leading/trailing backticks with \`.replace()\` before \`JSON.parse()\`.
+* Generate a safe slug (\`[a-z0-9-]\`) + timestamp for unique filenames.`
+            }
+        };
+
         const FALLBACK_ARTICLES = [
             {
                 name: "vector-databases-in-production.md",
                 title: "Vector Databases in Production: Why Your AI Pipeline Needs One Now",
                 date: "Nov 29, 2026",
+                image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80",
                 snippet: "Enterprise AI teams are moving beyond basic keyword search to low-latency vector retrieval for high-accuracy RAG systems and lower hallucination rates.",
                 markdown: `# Vector Databases in Production: Why Your AI Pipeline Needs One Now
 
@@ -333,6 +417,7 @@ Teams deploying production vector retrieval reduce manual support triage time an
                 name: "top-5-ai-tools-transforming-software-development-2026.md",
                 title: "Top 5 AI Tools Transforming Software Development in 2026",
                 date: "Nov 28, 2026",
+                image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80",
                 snippet: "From autonomous coding agents to automated PR reviews and workflow orchestrators, engineering teams are shipping faster with strict guardrails.",
                 markdown: `# Top 5 AI Tools Transforming Software Development in 2026
 
@@ -350,6 +435,7 @@ Start with one high-friction workflow—such as test generation or issue triage�
                 name: "autonomous-ai-agents-enterprise-roi.md",
                 title: "Autonomous AI Agents: Measuring Real Enterprise ROI",
                 date: "Nov 27, 2026",
+                image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",
                 snippet: "How US engineering and product leaders evaluate agent reliability, human-in-the-loop approvals, and predictable API spend.",
                 markdown: `# Autonomous AI Agents: Measuring Real Enterprise ROI
 
@@ -362,6 +448,12 @@ Moving from demos to reliable production agents requires clear boundaries, obser
             }
         ];
 
+        const ARTICLE_IMAGES = [
+            "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80",
+            "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80",
+            "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80"
+        ];
+
         let loadedArticles = [...FALLBACK_ARTICLES];
 
         function renderArticlesGrid() {
@@ -370,22 +462,28 @@ Moving from demos to reliable production agents requires clear boundaries, obser
             badge.textContent = `${loadedArticles.length} Briefings Ready`;
 
             grid.innerHTML = loadedArticles.map((art, index) => `
-                <article role="button" tabindex="0" onclick="openArticle(${index})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openArticle(${index});}" class="cursor-pointer glass-card rounded-3xl p-6 flex flex-col justify-between space-y-4 card-3d group">
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between text-[11px]">
-                            <span class="px-2.5 py-0.5 rounded-full font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                                AI ARCHITECTURE
-                            </span>
-                            <span class="text-slate-400 font-mono">${art.date}</span>
+                <article role="button" tabindex="0" onclick="openArticle(${index})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openArticle(${index});}" class="cursor-pointer glass-card rounded-3xl overflow-hidden flex flex-col justify-between card-3d group">
+                    <div>
+                        <div class="h-36 w-full overflow-hidden relative">
+                            <img src="${art.image || ARTICLE_IMAGES[index % ARTICLE_IMAGES.length]}" alt="${art.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-transparent to-transparent"></div>
                         </div>
-                        <h3 class="text-lg font-extrabold text-white group-hover:text-cyan-300 transition-colors leading-snug">
-                            ${art.title}
-                        </h3>
-                        <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">
-                            ${art.snippet}
-                        </p>
+                        <div class="p-6 pb-3 space-y-3">
+                            <div class="flex items-center justify-between text-[11px]">
+                                <span class="px-2.5 py-0.5 rounded-full font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                                    AI ARCHITECTURE
+                                </span>
+                                <span class="text-slate-400 font-mono">${art.date}</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-white group-hover:text-cyan-300 transition-colors leading-snug">
+                                ${art.title}
+                            </h3>
+                            <p class="text-xs text-slate-400 leading-relaxed line-clamp-3">
+                                ${art.snippet}
+                            </p>
+                        </div>
                     </div>
-                    <div class="pt-2 flex items-center justify-between border-t border-slate-800/60 text-xs font-bold text-cyan-400 group-hover:text-cyan-300">
+                    <div class="px-6 py-4 flex items-center justify-between border-t border-slate-800/60 text-xs font-bold text-cyan-400 group-hover:text-cyan-300">
                         <span>Read Full Briefing</span>
                         <span>&rarr;</span>
                     </div>
@@ -409,7 +507,7 @@ Moving from demos to reliable production agents requires clear boundaries, obser
                 if (!mdFiles.length) return;
 
                 const fetched = await Promise.all(
-                    mdFiles.map(async (file) => {
+                    mdFiles.map(async (file, idx) => {
                         const url = file.download_url || `https://raw.githubusercontent.com/aitaliimane15-cmyk/techpulse.ai/main/articles/${encodeURIComponent(file.name)}`;
                         const r = await fetch(url, { cache: "no-store" });
                         if (!r.ok) return null;
@@ -418,7 +516,14 @@ Moving from demos to reliable production agents requires clear boundaries, obser
                         const cleanName = file.name.replace(/-\d+\.md$/, "").replace(/\.md$/, "").replace(/-/g, " ");
                         const title = h1 ? h1[1].trim() : cleanName.replace(/\b\w/g, c => c.toUpperCase());
                         const snippet = md.replace(/^#.*$/gm, "").replace(/[*#`>-]/g, "").trim().slice(0, 145) + "...";
-                        return { name: file.name, title, date: "Latest 2026", snippet, markdown: md };
+                        return {
+                            name: file.name,
+                            title,
+                            date: "Latest 2026",
+                            image: ARTICLE_IMAGES[idx % ARTICLE_IMAGES.length],
+                            snippet,
+                            markdown: md
+                        };
                     })
                 );
 
@@ -432,16 +537,31 @@ Moving from demos to reliable production agents requires clear boundaries, obser
             }
         }
 
-        function openArticle(index) {
-            const art = loadedArticles[index];
-            if (!art) return;
+        function showModalWithMarkdown(tagText, markdownText, imageUrl) {
             const modal = document.getElementById("article-modal");
+            const modalTag = document.getElementById("modal-tag");
             const modalContent = document.getElementById("modal-content");
-            const html = typeof marked !== "undefined" ? marked.parse(art.markdown) : `<pre>${art.markdown}</pre>`;
-            modalContent.innerHTML = html;
+            modalTag.textContent = tagText || "⚡ TechPulse.AI Briefing";
+            const parsedHtml = typeof marked !== "undefined" ? marked.parse(markdownText) : `<pre>${markdownText}</pre>`;
+            const heroImg = imageUrl
+                ? `<div class="h-48 w-full rounded-2xl overflow-hidden mb-6 border border-slate-800"><img src="${imageUrl}" alt="Article visual" class="w-full h-full object-cover"></div>`
+                : "";
+            modalContent.innerHTML = heroImg + parsedHtml;
             modal.classList.remove("hidden");
             modal.classList.add("flex");
             document.body.style.overflow = "hidden";
+        }
+
+        function openArticle(index) {
+            const art = loadedArticles[index];
+            if (!art) return;
+            showModalWithMarkdown("⚡ TechPulse.AI Briefing", art.markdown, art.image);
+        }
+
+        function openStoryById(storyId) {
+            const story = STORIES_BY_ID[storyId];
+            if (!story) return;
+            showModalWithMarkdown(story.tag, story.markdown, story.image);
         }
 
         function closeModal() {
